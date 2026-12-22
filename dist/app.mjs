@@ -14,12 +14,11 @@ const retiredTitles = {
   p3b:'High-Step Setup', p4a:'Shift Sideways', p4b:'Transfer Weight', p5a:'High Foot + Side Reach',
   p5b:'Hips + Upper Back', p6a:'Repeat High Steps', p6b:'Repeat Lateral Reach'
 };
-const navigation = [['today','Today','home'], ['sports','Sports','flag'], ['strong','Strong','weights'], ['fiery','Fiery','flame']];
+const navigation = [['today','Today','home'], ['sports','Sports','flag'], ['strong','Strong','weights']];
 const paths = {
   home:'M3 10.5 12 3l9 7.5V21H3z M9 21v-7h6v7',
   flag:'M5 21V4c5-4 9 4 15 0v11c-6 4-10-4-15 0',
   weights:'M6 6v12m12-12v12M3 9v6m18-6v6M6 12h12',
-  flame:'M12 22c-4 0-7-3-7-7 0-4 3-6 5-8 0 3 1 4 2 5 3-3 3-6 2-10 5 4 7 9 7 13 0 4-4 7-9 7z',
   history:'M3 12a9 9 0 1 1 2.5 6.2M3 6v6h6m3-5v5l3 2',
   arrow:'m9 18 6-6-6-6', play:'m9 5 11 7-11 7z', check:'m4 12 5 5L20 6',
   clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l3 2'
@@ -36,6 +35,7 @@ let screen = 'today';
 let shownToday = '';
 let detail = preRun;
 let previewExercise = 0;
+let dailyPreviewOpen = false;
 let finish = null;
 let workout = data.workout && routineById[data.workout.id] ? { ...data.workout, end:null } : null;
 let phases = workout ? timeline(routineById[workout.id], workout.minutes) : [];
@@ -79,6 +79,9 @@ const button = (action,label,style='secondary') => `<button type="button" class=
 const heading = (title, subtitle='') => `<div class="page-head"><div><h1>${title}</h1>${subtitle ? `<p>${subtitle}</p>` : ''}</div></div>`;
 const row = (action, name, meta, symbol) => `<button class="row" data-action="${action}"><span class="row-label">${symbol ? `<span class="badge-icon">${icon(symbol)}</span>` : ''}<span><strong>${name}</strong><small>${meta}</small></span></span>${icon('arrow')}</button>`;
 
+const exerciseList = (routine,minutes) => timeline(routine,minutes).filter(phase => phase.type === 'move' && phase.side !== 'Right');
+const exerciseSteps = exercises => `<ol class="steps">${exercises.map(phase => `<li><strong>${moves[phase.key].name}</strong><small>${phase.side ? '30 sec per side' : '30 sec'} · ${moves[phase.key].cue}</small></li>`).join('')}</ol>`;
+
 function today() {
   const date = new Date();
   const day = dateKey(date);
@@ -87,6 +90,7 @@ function today() {
   const complete = dailyCompletion(day);
   const resume = workout?.day === day && !complete;
   const minutes = resume ? workout.minutes : data.dailyMinutes;
+  const exercises = exerciseList(routine,minutes);
   const dateLabel = new Intl.DateTimeFormat('en',{weekday:'long',month:'long',day:'numeric'}).format(date);
   return `
     <div class="page-head"><div><p class="date">${dateLabel}</p><h1>Daily Mobility</h1></div></div>
@@ -102,13 +106,17 @@ function today() {
             ${dailyDurations.map(option => `<button class="chip" data-action="daily-duration:${option}" aria-pressed="${minutes === option}">${option} min</button>`).join('')}
           </div>${button(`start:${routine.id}:${minutes}`,`${icon('play')} Start`,'primary')}`}
       </div>
+      <details class="panel daily-preview"${dailyPreviewOpen ? ' open' : ''}>
+        <summary>${exercises.length} exercises</summary>
+        ${exerciseSteps(exercises)}
+      </details>
     </section>`;
 }
 
 function routineDetail() {
   const routine = detail;
   const section = routineSection(routine);
-  const exercises = timeline(routine,routine.minutes).filter(phase => phase.type === 'move' && phase.side !== 'Right');
+  const exercises = exerciseList(routine,routine.minutes);
   const photographed = exercises.filter(phase => exercisePhotos[phase.key]);
   return button(section,section === 'strong' ? 'Back to Strong' : 'Back to Sports','text-button') + heading(routine.title,routine.setup) + `<section class="panel details">
     <div class="routine-intro">
@@ -120,7 +128,7 @@ function routineDetail() {
       <select id="exercise-preview">${photographed.map((phase,index) => `<option value="${index}"${index === previewExercise ? ' selected' : ''}>${escape(moves[phase.key].name)}</option>`).join('')}</select>
     </div>
     ${exercisePhoto(photographed[previewExercise])}` : ''}
-    <ol class="steps">${exercises.map(phase => `<li><strong>${moves[phase.key].name}</strong><small>${phase.side ? '30 sec per side' : '30 sec'} · ${moves[phase.key].cue}</small></li>`).join('')}</ol>
+    ${exerciseSteps(exercises)}
   </section>`;
 }
 
@@ -272,7 +280,7 @@ function tick(now = Date.now()) {
   if (changed) render();
   if (!workout) return;
   const remaining = Math.ceil((workout.end ? Math.max(0,workout.end-now) : workout.left)/1000);
-  if (workout.end && workout.id === preRun.id && phases[workout.index].type === 'move' &&
+  if (workout.end && phases[workout.index].type === 'move' &&
       remaining >= 1 && remaining <= 3 && remaining !== countdownSecond) {
     countdownSecond = remaining;
     chime('countdown');
@@ -317,7 +325,8 @@ function render() {
   const selected = screen === 'detail' ? routineSection(detail) : screen;
   nav.innerHTML = navigation.map(([id,label,symbol]) => `<button data-action="${id}" ${selected === id ? 'aria-current="page"' : ''}>${icon(symbol)}${label}</button>`).join('');
   nav.hidden = screen === 'player';
-  const views = {today,detail:routineDetail,sports:sportsPage,strong:strongPage,history:historyPage,player,finish:finishPage,fiery:() => heading('Fiery')+'<section class="panel fiery"><h2>Cardio &amp; HIIT</h2><p>Coming later.</p></section>'};
+  document.body.classList.toggle('playing',screen === 'player');
+  const views = {today,detail:routineDetail,sports:sportsPage,strong:strongPage,history:historyPage,player,finish:finishPage};
   app.innerHTML = views[screen]()+(screen === 'today'?reminderBanner():'')+(storageError?'<p class="hint" role="status">This browser could not save your progress on this device.</p>':'');
 }
 
@@ -326,7 +335,7 @@ document.addEventListener('click',event => {
   if (!action) return;
   const [type,value,minutes] = action.split(':');
   const previous = screen;
-  if (['today','sports','strong','fiery','history'].includes(type)) {
+  if (['today','sports','strong','history'].includes(type)) {
     if (screen === 'player') pause();
     screen = type;
   } else if (type === 'daily-duration') { data.dailyMinutes = Number(value); save(); }
@@ -354,6 +363,9 @@ app.addEventListener('change',event => {
   render();
   app.querySelector('#exercise-preview').focus({preventScroll:true});
 });
+app.addEventListener('toggle',event => {
+  if (event.target.matches('.daily-preview')) dailyPreviewOpen = event.target.open;
+},true);
 app.addEventListener('submit',event => {
   if (event.target.id !== 'reminder-form') return;
   event.preventDefault();
