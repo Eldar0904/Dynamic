@@ -9,5 +9,8 @@ export const exercisePhotos = {
   cat:'cat-cow.jpg',
   bodyweightSquat:'bodyweight-squat.jpg',
   plank:'forearm-plank.jpg',
-  mountain:'mountain-climber.jpg'
+  mountain:'mountain-climber.jpg',
+  squatHold:'bodyweight-squat.jpg',
+  sideLungeHold:'lateral-lunge.jpg',
+  quadHold:'quad-stretch.jpg'
 };

@@ -51,35 +51,89 @@ export const moves = {
   birdDog: move('Bird dog', true, 'From hands and knees, extend the named leg and the opposite arm. Keep your hips level.', 'Floor'),
   bearTap: move('Bear shoulder taps', true, 'Hover your knees just above the floor. Tap the opposite shoulder with the named hand without shifting your hips.', 'Floor'),
   bicycle: move('Slow bicycle crunch', false, 'Turn one shoulder toward the opposite knee as you extend the other leg. Lower and switch sides slowly.', 'Floor'),
-  mountain: move('Slow mountain climbers', false, 'From a high plank, draw one knee forward. Place the foot back down before changing sides.', 'Floor')
+  mountain: move('Slow mountain climbers', false, 'From a high plank, draw one knee forward. Place the foot back down before changing sides.', 'Floor'),
+
+  // Standing poses for the daily hold workouts.
+  squatHold: move('Squat hold', false, 'Sit your hips back and down. Keep your heels heavy and your chest lifted.'),
+  chairHold: move('Overhead squat hold', false, 'Bend into a shallow squat and reach both arms up beside your ears. Keep your ribs down.'),
+  sumoHold: move('Wide squat hold', false, 'Step wide with toes turned out. Sink straight down with knees pointing over your toes.'),
+  sumoCalf: move('Wide squat on tiptoes', false, 'Sink into a wide squat, then lift both heels. Stay tall and lower the heels if you wobble.'),
+  calfHold: move('Tiptoe hold', false, 'Rise onto the balls of both feet. Squeeze your calves and look at one fixed point.'),
+  hingeHold: move('Half-hinge hold', false, 'Soften your knees and push your hips back until your chest tips forward. Keep your back long.'),
+  goalpost: move('Goalpost arms hold', false, 'Lift your elbows to shoulder height with hands up. Draw your shoulder blades together.'),
+  armsWide: move('Wide arms hold', false, 'Reach both arms out at shoulder height. Stretch through your fingertips and keep your neck long.'),
+  splitHold: move('Split squat hold', true, 'Step the named foot forward and bend both knees. Keep the back knee off the floor.'),
+  lungeReach: move('Lunge with overhead reach', true, 'Step the named foot forward and bend that knee. Reach both arms up without arching your back.'),
+  lungeTwist: move('Lunge twist hold', true, 'Lunge with the named foot in front. Turn your chest toward that leg and keep your hips steady.'),
+  sideLungeHold: move('Side lunge hold', true, 'Step wide and bend the named knee. Keep the other leg straight and both feet flat.'),
+  warrior: move('Side-facing lunge hold', true, 'Turn the named foot out and bend that knee. Reach your arms out wide and look over your front hand.'),
+  triangle: move('Triangle reach hold', true, 'With legs straight and wide, slide the named hand down that leg. Reach the other arm up.'),
+  curtsy: move('Curtsy hold', true, 'Step the named foot behind and across the other leg. Bend both knees and face forward.'),
+  sideBend: move('Standing side bend', true, 'Reach the named arm overhead and lean away from it. Keep both feet evenly pressed down.'),
+  kneeHold: move('Knee-up balance', true, 'Lift the named knee to hip height. Stand tall and keep the standing knee soft.'),
+  frontLeg: move('Front leg lift hold', true, 'Lift the named leg straight in front, only as high as you can without leaning back.'),
+  sideLeg: move('Side leg lift hold', true, 'Lift the named leg out to the side. Keep your toes forward and your hips level.'),
+  backLeg: move('Back leg lift hold', true, 'Reach the named leg behind you. Squeeze your seat and keep your lower back still.'),
+  airplane: move('Airplane balance', true, 'Tip forward as the named leg floats back. Spread your arms and keep your hips square.'),
+  tree: move('Tree balance', true, 'Rest the named foot on your other calf or inner thigh, never on the knee. Stand tall.'),
+  figureFour: move('Figure-four squat hold', true, 'Cross the named ankle over your other thigh. Sit back a little and hold a wall if needed.'),
+  quadHold: move('Standing quad hold', true, 'Bring the named heel toward your seat and hold the foot. Keep your knees close together.'),
+  tandem: move('Heel-to-toe stand', true, 'Place the named foot directly in front of the other, heel to toe. Balance with a soft gaze.')
 };
 
 const routine = (id, title, setup, exercises, minutes = 8) =>
   ({ id, title, setup, exercises: exercises.split(' '), minutes });
 
-export const dailyDurations = [8, 12, 15];
+export const mobilityDurations = [8, 12, 15];
 
-function dailyRoutine(id, title, focus, base, extra12, extra15) {
+function mobilityRoutine(id, title, focus, base, extra12, extra15) {
   const session = routine(id, title, 'Wall and floor', base);
   const extended = [...session.exercises, ...extra12.split(' ')];
   return { ...session, focus, variants: { 8:session.exercises, 12:extended, 15:[...extended, ...extra15.split(' ')] } };
 }
 
-export const daily = [
-  dailyRoutine('daily-reach', 'Reach & Rotate', 'Shoulders, upper back and hips',
+// The ids keep their original 'daily-' prefix so saved history still finds its titles.
+export const mobility = [
+  mobilityRoutine('daily-reach', 'Reach & Rotate', 'Shoulders, upper back and hips',
     'arms scap ankle lunge cat thread hipFlexor hamstring', 'switches lifts adductor bridge', 'wrists calf quad'),
-  dailyRoutine('daily-hinge', 'Hinge & Open', 'Shoulders, hamstrings and ankles',
+  mobilityRoutine('daily-hinge', 'Hinge & Open', 'Shoulders, hamstrings and ankles',
     'arms swing calf hinge scap quad thread hamstring', 'cat lunge hipFlexor switches', 'fold adductor ankle'),
-  dailyRoutine('daily-lateral', 'Side-to-Side Flow', 'Upper back, inner thighs and hips',
+  mobilityRoutine('daily-lateral', 'Side-to-Side Flow', 'Upper back, inner thighs and hips',
     'arms sideSwing lateral cossack squat cat thread adductor', 'wrists balance circles switches', 'scap lunge hipFlexor'),
-  dailyRoutine('daily-balance', 'Footwork & Reach', 'Shoulders, feet and balance',
+  mobilityRoutine('daily-balance', 'Footwork & Reach', 'Shoulders, feet and balance',
     'heel ankle balance scap swing lunge cat thread', 'arms calf bentCalf bridge', 'wrists lateral hamstring'),
-  dailyRoutine('daily-rotation', 'Spine & Hip Rotation', 'Spine, shoulders and hip flexors',
+  mobilityRoutine('daily-rotation', 'Spine & Hip Rotation', 'Spine, shoulders and hip flexors',
     'arms circles lateral lunge cat thread hipFlexor switches', 'scap lifts adductor march', 'wrists hamstring quad'),
-  dailyRoutine('daily-control', 'Hips & Shoulder Control', 'Shoulders, hips and ankles',
+  mobilityRoutine('daily-control', 'Hips & Shoulder Control', 'Shoulders, hips and ankles',
     'arms ankle cossack scap cat thread lifts adductor', 'wrists lunge hipFlexor switches', 'bridge balance hamstring'),
-  dailyRoutine('daily-stretch', 'Full-Body Stretch', 'Upper back, hips and calves',
+  mobilityRoutine('daily-stretch', 'Full-Body Stretch', 'Upper back, hips and calves',
     'arms calf quad fold cat thread hipFlexor hamstring', 'scap ankle adductor switches', 'bridge bentCalf lifts')
+];
+
+export const holdLevels = [
+  { name:'Easy', seconds:5 },
+  { name:'Normal', seconds:10 },
+  { name:'Hard', seconds:20 }
+];
+const holdWorkout = (id, title, focus, exercises) =>
+  ({ id, title, focus, setup:'Standing · No equipment', exercises:exercises.split(' '), holds:true });
+
+// One per weekday, Monday first. Each is done twice, once per side.
+export const daily = [
+  holdWorkout('hold-lighthouse', 'Lighthouse', 'Balance and steady hips',
+    'calfHold kneeHold sideLeg squatHold tree backLeg sideBend hingeHold'),
+  holdWorkout('hold-drawbridge', 'Drawbridge', 'Thighs, hamstrings and hips',
+    'hingeHold splitHold frontLeg chairHold lungeTwist quadHold airplane sumoHold'),
+  holdWorkout('hold-crosswind', 'Crosswind', 'Inner thighs, waist and shoulders',
+    'sumoHold sideBend warrior triangle curtsy sideLeg goalpost sideLungeHold'),
+  holdWorkout('hold-tightrope', 'Tightrope', 'Feet, ankles and balance',
+    'tandem calfHold tree frontLeg airplane kneeHold figureFour squatHold'),
+  holdWorkout('hold-bedrock', 'Bedrock', 'Leg strength',
+    'squatHold splitHold sumoCalf curtsy chairHold sideLungeHold hingeHold calfHold'),
+  holdWorkout('hold-archer', 'Archer', 'Shoulders, spine and hips',
+    'armsWide warrior lungeReach lungeTwist triangle goalpost figureFour sideBend'),
+  holdWorkout('hold-low-tide', 'Low Tide', 'Easy full-body reset',
+    'quadHold tandem sideBend hingeHold tree sumoHold lungeReach backLeg')
 ];
 
 export const climbing = [
@@ -98,7 +152,19 @@ const preRunCount = preRunMoves.split(' ').length;
 const preRunMinutes = (preRunCount * 30 + (preRunCount - 1) * switchSeconds) / 60;
 export const preRun = routine('pre-run', 'Pre-Run Warm-Up', 'Standing · No equipment', preRunMoves, preRunMinutes);
 
-export function timeline(routine, minutes) {
+function holdTimeline(routine, seconds) {
+  const count = routine.exercises.length;
+  return ['Left','Right'].flatMap((side, round) => routine.exercises.flatMap((key, index) => {
+    const label = { key, side:moves[key].side ? side : '', number:index + 1, count, round:round + 1 };
+    // Extra time to settle in at the start and to change sides.
+    return [{ ...label, type:'transition', seconds:index ? switchSeconds : 10 }, { ...label, type:'move', seconds }];
+  }));
+}
+
+// option is the session length in minutes or, for hold workouts, the seconds per hold.
+export function timeline(routine, option) {
+  if (routine.holds) return holdTimeline(routine, option);
+  const minutes = option;
   if (routine.id === preRun.id) {
     const phases = [];
     // Saved five-minute warm-ups resume with their original exercise indices.

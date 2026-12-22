@@ -1,7 +1,9 @@
-const cacheName = 'dynamic-shell-12';
+const cacheName = 'dynamic-shell-14';
 const assets = [
   './', './index.html', './style.css', './app.mjs', './mobility.mjs', './exercise-photos.mjs',
-  './app.webmanifest', './icon-192.png', './icon-512.png', './photos/mobility.jpg',
+  './app.webmanifest', './icon-192.png', './icon-512.png',
+  './fonts/dm-sans.woff2', './fonts/instrument-serif.woff2', './fonts/instrument-serif-italic.woff2',
+  './photos/mobility.jpg',
   './photos/arm-circles.jpg', './photos/open-gates.jpg', './photos/lateral-lunge.jpg',
   './photos/thread-the-needle.jpg', './photos/quad-stretch.jpg', './photos/straight-knee-calf.jpg',
   './photos/bent-knee-calf.jpg', './photos/cat-cow.jpg', './photos/bodyweight-squat.jpg',

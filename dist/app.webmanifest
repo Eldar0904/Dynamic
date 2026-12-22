@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Dynamic",
   "short_name": "Dynamic",
-  "description": "Daily full-body mobility and routines for runners and climbers.",
+  "description": "A daily hold workout, plus mobility, core and routines for runners and climbers.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
