@@ -1,4 +1,4 @@
-const cacheName = 'dynamic-shell-13';
+const cacheName = 'dynamic-shell-14';
 const assets = [
   './', './index.html', './style.css', './app.mjs', './mobility.mjs', './exercise-photos.mjs',
   './app.webmanifest', './icon-192.png', './icon-512.png',

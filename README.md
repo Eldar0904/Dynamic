@@ -1,6 +1,6 @@
 # Dynamic
 
-An iPhone-first mobility PWA. The static app is in `dist/`.
+An iPhone-first workout and mobility PWA. Today has one original standing hold workout per weekday, in three difficulty levels. The Mobility, Sports and Strong tabs hold the longer routines. The static app is in `dist/`.
 
 ## Run locally
 
